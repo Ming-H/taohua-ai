@@ -1,0 +1,16 @@
+# WeChat DevTools
+.DS_Store
+
+# IDE / AI assistant configs
+.claude/
+.trae/
+.windsurf/
+.goose/
+.agents/
+CLAUDE.md
+
+# Node (if any future deps)
+node_modules/
+
+# Build artifacts
+miniprogram_npm/

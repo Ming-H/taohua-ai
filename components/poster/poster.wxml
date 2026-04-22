@@ -1,0 +1,8 @@
+<view class="poster-container" wx:if="{{data}}">
+  <canvas
+    type="2d"
+    id="posterCanvas"
+    class="poster-canvas"
+    style="width: {{canvasWidth}}rpx; height: {{canvasHeight}}rpx;"
+  ></canvas>
+</view>

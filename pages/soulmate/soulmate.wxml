@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 输入表单 -->
+  <view class="form-container" wx:if="{{!result && !loading}}">
+    <view class="header">
+      <text class="title">✨ 正缘测算 ✨</text>
+      <text class="subtitle">AI为你描绘命中注定的TA</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">你的昵称</view>
+      <input class="form-input" placeholder="请输入昵称（选填）" value="{{name}}" bindinput="inputName" />
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">你的性别</view>
+      <picker class="form-picker" mode="selector" range="{{['女', '男']}}" bindchange="pickGender">
+        <view class="picker-value">{{gender === 'female' ? '女' : '男'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">出生日期</view>
+      <view class="picker-row">
+        <picker class="picker-item" mode="selector" range="{{years}}" bindchange="pickYear">
+          <view class="picker-value">{{birthInfo.year}}年</view>
+        </picker>
+        <picker class="picker-item" mode="selector" range="{{months}}" bindchange="pickMonth">
+          <view class="picker-value">{{birthInfo.month}}月</view>
+        </picker>
+        <picker class="picker-item" mode="selector" range="{{days}}" bindchange="pickDay">
+          <view class="picker-value">{{birthInfo.day}}日</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">出生时辰</view>
+      <picker class="form-picker" mode="selector" range="{{hours}}" range-key="label" bindchange="pickHour">
+        <view class="picker-value">{{hourLabel}}</view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="startCalculate">开始测算</button>
+
+    <view class="tips">
+      <text class="tips-icon">💡</text>
+      <text class="tips-text">准确的出生时辰能让测算更精准</text>
+    </view>
+
+    <view class="disclaimer">
+      <text class="disclaimer-text">以上测算内容仅供娱乐参考，不构成任何人生指导。科学恋爱，相信自己的选择！</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="loading-star">✨</view>
+      <text class="loading-text">AI正在描绘你的正缘...</text>
+    </view>
+  </view>
+
+  <!-- 结果预览 -->
+  <view class="result-preview" wx:if="{{result && !loading}}">
+    <view class="preview-card">
+      <view class="preview-header">
+        <text class="preview-title">你的正缘画像</text>
+      </view>
+
+      <view class="preview-content">
+        <view class="preview-item">
+          <text class="item-icon">👤</text>
+          <view class="item-content">
+            <text class="item-label">年龄特征</text>
+            <text class="item-value">{{result.portrait.age}}</text>
+          </view>
+        </view>
+
+        <view class="preview-item">
+          <text class="item-icon">✨</text>
+          <view class="item-content">
+            <text class="item-label">外貌气质</text>
+            <text class="item-value">{{result.portrait.appearance}}</text>
+          </view>
+        </view>
+
+        <view class="preview-item">
+          <text class="item-icon">💝</text>
+          <view class="item-content">
+            <text class="item-label">性格特点</text>
+            <text class="item-value">{{result.portrait.personality}}</text>
+          </view>
+        </view>
+
+        <view class="preview-item">
+          <text class="item-icon">💼</text>
+          <view class="item-content">
+            <text class="item-label">职业倾向</text>
+            <text class="item-value">{{result.portrait.career}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="preview-actions">
+        <button class="btn-secondary" bindtap="reset">重新测算</button>
+        <button class="btn-primary" bindtap="viewDetail">查看完整画像</button>
+      </view>
+    </view>
+  </view>
+</view>

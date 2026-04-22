@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/match/match",
+    "pages/match-result/match-result",
+    "pages/soulmate/soulmate",
+    "pages/soulmate-result/soulmate-result",
+    "pages/breakup/breakup",
+    "pages/breakup-result/breakup-result",
+    "pages/history/history"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ff6b9d",
+    "navigationBarTitleText": "桃花AI",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fff0f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff6b9d",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/match/match",
+        "text": "配对",
+        "iconPath": "images/tab-match.png",
+        "selectedIconPath": "images/tab-match-active.png"
+      },
+      {
+        "pagePath": "pages/soulmate/soulmate",
+        "text": "正缘",
+        "iconPath": "images/tab-soul.png",
+        "selectedIconPath": "images/tab-soul-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录",
+        "iconPath": "images/tab-history.png",
+        "selectedIconPath": "images/tab-history-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

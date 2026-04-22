@@ -1,0 +1,194 @@
+/* 复合分析结果页 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 100%);
+  padding: 40rpx 32rpx;
+}
+
+/* 海报样式 */
+.poster {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf8 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 157, 0.15);
+  margin-bottom: 40rpx;
+}
+
+/* 海报头部 */
+.poster-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.poster-emoji {
+  display: block;
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.poster-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ff6b9d;
+}
+
+/* 分数区域 */
+.score-section {
+  text-align: center;
+  margin-bottom: 48rpx;
+  padding-bottom: 32rpx;
+  border-bottom: 2rpx dashed #ffe4ec;
+}
+
+.score-ring {
+  width: 220rpx;
+  height: 220rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 157, 0.3);
+}
+
+.score-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.score-number {
+  font-size: 80rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.score-unit {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-left: 4rpx;
+}
+
+.score-level {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.score-names {
+  display: block;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 分析区块 */
+.analysis-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.section-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.section-card {
+  background: #fff9fa;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  border: 2rpx solid #ffe4ec;
+}
+
+.section-content {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 建议区域特殊样式 */
+.advice-section {
+  padding-top: 24rpx;
+  border-top: 2rpx dashed #ffe4ec;
+}
+
+.advice-card {
+  background: linear-gradient(135deg, #fffaf0 0%, #ffe8f0 100%);
+  border: 2rpx solid #ffe4ec;
+}
+
+.advice-content {
+  color: #663344;
+}
+
+/* 温馨提示 */
+.warm-words {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 24rpx;
+  margin-top: 24rpx;
+  margin-bottom: 16rpx;
+  background: linear-gradient(135deg, #fff0f5, #ffe8f0);
+  border-radius: 24rpx;
+}
+
+.warm-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.warm-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #d4567a;
+}
+
+/* 免责声明 */
+.disclaimer {
+  text-align: center;
+  padding: 20rpx 16rpx;
+  margin-top: 24rpx;
+}
+
+.disclaimer-text {
+  font-size: 20rpx;
+  color: #cccccc;
+  line-height: 1.5;
+}
+
+/* 海报底部 */
+.poster-footer {
+  text-align: center;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #ffe4ec;
+}
+
+.poster-app {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 操作按钮 */
+.actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.actions .btn-primary,
+.actions .btn-secondary {
+  flex: 1;
+  margin: 0;
+}

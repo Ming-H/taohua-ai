@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{isEmpty}}">
+    <text class="empty-icon">📜</text>
+    <text class="empty-text">还没有测算记录哦</text>
+    <button class="btn-primary empty-btn" bindtap="goHome">开始测算</button>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="history-list" wx:if="{{!isEmpty}}">
+    <view class="list-header">
+      <text class="list-title">测算记录 ({{historyList.length}})</text>
+      <text class="clear-btn" bindtap="clearAll">清空</text>
+    </view>
+
+    <view class="history-item" wx:for="{{historyList}}" wx:key="timestamp">
+      <view class="item-content" bindtap="viewDetail" data-index="{{index}}">
+        <view class="item-header">
+          <view class="item-names">
+            <text class="name-tag">{{item.userA_name || '我'}}</text>
+            <text class="heart-icon">💕</text>
+            <text class="name-tag">{{item.userB_name || 'TA'}}</text>
+          </view>
+          <view class="item-score" style="color: {{item.overall_color || '#ff6b9d'}}">
+            {{item.overall_score || item.sign.score}}分
+          </view>
+        </view>
+
+        <view class="item-details">
+          <view class="detail-tag">
+            <text class="tag-icon">⭐</text>
+            <text class="tag-text">{{item.sign.signA}} x {{item.sign.signB}}</text>
+          </view>
+          <view class="detail-tag" wx:if="{{item.zodiac}}">
+            <text class="tag-icon">🐲</text>
+            <text class="tag-text">{{item.zodiac.zodiacA}} x {{item.zodiac.zodiacB}}</text>
+          </view>
+        </view>
+
+        <view class="item-footer">
+          <text class="item-date">{{item.dateText}}</text>
+          <text class="item-level">{{item.overall_level || item.sign.level}}</text>
+        </view>
+      </view>
+      <view class="item-delete" catchtap="deleteItem" data-index="{{index}}">
+        <text class="delete-icon">✕</text>
+      </view>
+    </view>
+  </view>
+</view>

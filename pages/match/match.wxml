@@ -1,0 +1,170 @@
+<view class="container">
+  <!-- 步骤1: 填写A的信息 -->
+  <view class="form-container" wx:if="{{step === 1}}">
+    <view class="header">
+      <text class="step-title">第一步：填写你的信息</text>
+      <text class="step-subtitle">准确的信息能提高测算准确度哦</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">
+        <text class="label-icon">👤</text>
+        <text>你的昵称</text>
+      </view>
+      <input class="form-input" placeholder="请输入昵称（选填）" value="{{userA.name}}" bindinput="inputNameA" />
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">
+        <text class="label-icon">🎂</text>
+        <text>出生日期</text>
+      </view>
+
+      <view class="picker-row">
+        <picker class="picker-item" mode="selector" range="{{years}}" bindchange="pickYearA">
+          <view class="picker-value">{{userA.year}}年</view>
+        </picker>
+        <picker class="picker-item" mode="selector" range="{{months}}" bindchange="pickMonthA">
+          <view class="picker-value">{{userA.month}}月</view>
+        </picker>
+        <picker class="picker-item" mode="selector" range="{{days}}" bindchange="pickDayA">
+          <view class="picker-value">{{userA.day}}日</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-section" wx:if="{{matchType === 'full'}}">
+      <view class="form-label">
+        <text class="label-icon">⏰</text>
+        <text>出生时辰</text>
+        <text class="label-tip">（八字测算需要）</text>
+      </view>
+      <picker class="picker-full" mode="selector" range="{{hours}}" range-key="label" bindchange="pickHourA">
+        <view class="picker-value">{{hourLabelA || '请选择时辰'}}</view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="nextStep">下一步</button>
+  </view>
+
+  <!-- 步骤2: 填写B的信息 -->
+  <view class="form-container" wx:if="{{step === 2}}">
+    <view class="header">
+      <text class="step-title">第二步：填写TA的信息</text>
+      <text class="step-subtitle">如果是暗恋对象，可以只填生日哦</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">
+        <text class="label-icon">💕</text>
+        <text>TA的昵称</text>
+      </view>
+      <input class="form-input" placeholder="请输入昵称（选填）" value="{{userB.name}}" bindinput="inputNameB" />
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">
+        <text class="label-icon">🎂</text>
+        <text>TA的出生日期</text>
+      </view>
+
+      <view class="picker-row">
+        <picker class="picker-item" mode="selector" range="{{years}}" bindchange="pickYearB">
+          <view class="picker-value">{{userB.year}}年</view>
+        </picker>
+        <picker class="picker-item" mode="selector" range="{{months}}" bindchange="pickMonthB">
+          <view class="picker-value">{{userB.month}}月</view>
+        </picker>
+        <picker class="picker-item" mode="selector" range="{{days}}" bindchange="pickDayB">
+          <view class="picker-value">{{userB.day}}日</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-section" wx:if="{{matchType === 'full'}}">
+      <view class="form-label">
+        <text class="label-icon">⏰</text>
+        <text>TA的出生时辰</text>
+      </view>
+      <picker class="picker-full" mode="selector" range="{{hours}}" range-key="label" bindchange="pickHourB">
+        <view class="picker-value">{{hourLabelB || '请选择时辰'}}</view>
+      </picker>
+    </view>
+
+    <view class="button-group">
+      <button class="btn-secondary" bindtap="prevStep">上一步</button>
+      <button class="btn-primary" bindtap="nextStep">开始测算</button>
+    </view>
+  </view>
+
+  <!-- 步骤3: 结果 -->
+  <view class="result-container" wx:if="{{step === 3 && !loading}}">
+    <view class="result-header">
+      <view class="match-score">{{matchResult.overall_score || matchResult.sign.score}}</view>
+      <view class="match-level">{{matchResult.overall_level || matchResult.sign.level}}</view>
+      <view class="match-names">{{matchResult.userA_name}} & {{matchResult.userB_name}}</view>
+    </view>
+
+    <view class="result-items">
+      <!-- 星座配对 -->
+      <view class="result-item">
+        <view class="item-header">
+          <text class="item-icon">⭐</text>
+          <text class="item-title">星座配对</text>
+          <text class="item-score">{{matchResult.sign.score}}分</text>
+        </view>
+        <view class="item-detail">
+          {{matchResult.sign.emojiA}} {{matchResult.sign.signA}} ⚡ {{matchResult.sign.emojiB}} {{matchResult.sign.signB}}
+        </view>
+        <view class="item-comment">{{matchResult.sign.comment}}</view>
+      </view>
+
+      <!-- 生肖配对 -->
+      <view class="result-item" wx:if="{{matchResult.zodiac}}">
+        <view class="item-header">
+          <text class="item-icon">🐲</text>
+          <text class="item-title">生肖配对</text>
+          <text class="item-score">{{matchResult.zodiac.score}}分</text>
+        </view>
+        <view class="item-detail">
+          {{matchResult.zodiac.emojiA}} {{matchResult.zodiac.zodiacA}} 💕 {{matchResult.zodiac.emojiB}} {{matchResult.zodiac.zodiacB}}
+        </view>
+        <view class="item-comment">{{matchResult.zodiac.comment}}</view>
+      </view>
+
+      <!-- 八字配对 -->
+      <view class="result-item" wx:if="{{matchResult.bazi}}">
+        <view class="item-header">
+          <text class="item-icon">☯️</text>
+          <text class="item-title">八字五行</text>
+          <text class="item-score">{{matchResult.bazi.score}}分</text>
+        </view>
+        <view class="item-detail" wx:if="{{matchResult.bazi.baziA}}">
+          你：{{matchResult.bazi.baziA.yearStr}} {{matchResult.bazi.baziA.monthStr}} {{matchResult.bazi.baziA.dayStr}} {{matchResult.bazi.baziA.hourStr}}
+        </view>
+        <view class="item-detail" wx:if="{{matchResult.bazi.baziB}}">
+          TA：{{matchResult.bazi.baziB.yearStr}} {{matchResult.bazi.baziB.monthStr}} {{matchResult.bazi.baziB.dayStr}} {{matchResult.bazi.baziB.hourStr}}
+        </view>
+        <view class="item-comment">{{matchResult.bazi.detail}}</view>
+      </view>
+    </view>
+
+    <view class="button-group">
+      <button class="btn-secondary" bindtap="reset">重新测算</button>
+      <button class="btn-primary" bindtap="viewDetail">查看详情</button>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="loading-heart">💕</view>
+      <text class="loading-text">正在测算中...</text>
+    </view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer" wx:if="{{!loading && step !== 3}}">
+    <text class="disclaimer-text">以上测算内容仅供娱乐参考，不构成任何人生指导。科学恋爱，相信自己的选择！</text>
+  </view>
+</view>

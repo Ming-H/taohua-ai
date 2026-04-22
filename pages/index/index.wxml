@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 头部区域 -->
+  <view class="header">
+    <view class="logo">🌸</view>
+    <text class="title">桃花AI</text>
+    <text class="subtitle">智能配对 · 正缘测算</text>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="function-cards">
+    <view class="card main-card" bindtap="startMatch">
+      <view class="card-icon">💕</view>
+      <view class="card-title">缘分配对</view>
+      <view class="card-desc">查看你们是否命中注定</view>
+    </view>
+
+    <view class="card main-card soul-card" bindtap="startSoulmate">
+      <view class="card-icon">✨</view>
+      <view class="card-title">正缘测算</view>
+      <view class="card-desc">AI描绘命中注定的TA</view>
+    </view>
+
+    <view class="card main-card breakup-card" bindtap="startBreakup">
+      <view class="card-icon">💔</view>
+      <view class="card-title">分手复合</view>
+      <view class="card-desc">分析复合的可能性</view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-card card">
+    <view class="stat-item">
+      <text class="stat-number">{{matchCount}}</text>
+      <text class="stat-label">已测算次数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-number">∞</text>
+      <text class="stat-label">缘分可能性</text>
+    </view>
+  </view>
+
+  <!-- 底部入口 -->
+  <view class="bottom-entries">
+    <view class="entry-item" bindtap="viewHistory">
+      <text class="entry-icon">📜</text>
+      <text class="entry-text">查看历史记录</text>
+    </view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">以上测算内容仅供娱乐参考，不构成任何人生指导。科学恋爱，相信自己的选择！</text>
+  </view>
+</view>

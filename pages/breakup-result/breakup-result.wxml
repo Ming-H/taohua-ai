@@ -1,0 +1,86 @@
+<view class="container" wx:if="{{result}}">
+  <!-- 结果海报 -->
+  <view class="poster">
+    <view class="poster-header">
+      <text class="poster-emoji">💔</text>
+      <text class="poster-title">复合分析结果</text>
+    </view>
+
+    <!-- 分数环 -->
+    <view class="score-section">
+      <view class="score-ring" style="background: linear-gradient(135deg, {{result.levelColor}}, {{result.levelColor}}aa);">
+        <view class="score-inner">
+          <text class="score-number">{{result.score}}</text>
+          <text class="score-unit">分</text>
+        </view>
+      </view>
+      <text class="score-level" style="color: {{result.levelColor}}">复合概率：{{result.level}}</text>
+      <text class="score-names">{{result.user.name}} & {{result.user.partner_name}}</text>
+    </view>
+
+    <!-- 感情回顾 -->
+    <view class="analysis-section">
+      <view class="section-title">
+        <text class="section-icon">💕</text>
+        <text class="section-text">感情回顾</text>
+      </view>
+      <view class="section-card">
+        <text class="section-content">{{result.sections.review}}</text>
+      </view>
+    </view>
+
+    <!-- 分手原因分析 -->
+    <view class="analysis-section">
+      <view class="section-title">
+        <text class="section-icon">🔍</text>
+        <text class="section-text">分手原因分析</text>
+      </view>
+      <view class="section-card">
+        <text class="section-content">{{result.sections.analysis}}</text>
+      </view>
+    </view>
+
+    <!-- 复合可能性 -->
+    <view class="analysis-section">
+      <view class="section-title">
+        <text class="section-icon">📊</text>
+        <text class="section-text">复合可能性</text>
+      </view>
+      <view class="section-card">
+        <text class="section-content">{{result.sections.possibility}}</text>
+      </view>
+    </view>
+
+    <!-- 行动建议 -->
+    <view class="analysis-section advice-section">
+      <view class="section-title">
+        <text class="section-icon">💡</text>
+        <text class="section-text">行动建议</text>
+      </view>
+      <view class="section-card advice-card">
+        <text class="section-content advice-content">{{result.sections.advice}}</text>
+      </view>
+    </view>
+
+    <!-- 温馨提示 -->
+    <view class="warm-words">
+      <text class="warm-icon">🌸</text>
+      <text class="warm-text">无论结果如何，你都是值得被爱的人</text>
+    </view>
+
+    <!-- 免责声明 -->
+    <view class="disclaimer">
+      <text class="disclaimer-text">以上分析仅供娱乐参考，不构成任何情感指导或人生建议。感情的事，最重要的是遵从自己的内心。</text>
+    </view>
+
+    <view class="poster-footer">
+      <text class="poster-app">桃花AI · 智能情感分析</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn-secondary" bindtap="reAnalyze">重新分析</button>
+    <button class="btn-primary" bindtap="backHome">返回首页</button>
+  </view>
+</view>

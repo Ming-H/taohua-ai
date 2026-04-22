@@ -1,0 +1,10 @@
+.poster-container {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+}
+
+.poster-canvas {
+  width: 750rpx;
+  height: 1200rpx;
+}

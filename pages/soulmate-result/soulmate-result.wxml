@@ -1,0 +1,166 @@
+<view class="container" wx:if="{{result}}">
+  <!-- 正缘画像海报 -->
+  <view class="portrait-poster">
+    <view class="poster-header">
+      <text class="poster-emoji">✨</text>
+      <text class="poster-title">{{result.user.name || '你'}}的正缘画像</text>
+    </view>
+
+    <!-- 你的命理信息 -->
+    <view class="bazi-section" wx:if="{{result.user.bazi}}">
+      <view class="section-title">
+        <text class="section-icon">☯️</text>
+        <text class="section-text">你的八字排盘</text>
+      </view>
+      <view class="bazi-display">
+        <view class="bazi-pillars">
+          <view class="pillar">
+            <text class="pillar-label">年柱</text>
+            <text class="pillar-value">{{result.user.bazi.yearStr}}</text>
+          </view>
+          <view class="pillar">
+            <text class="pillar-label">月柱</text>
+            <text class="pillar-value">{{result.user.bazi.monthStr}}</text>
+          </view>
+          <view class="pillar">
+            <text class="pillar-label">日柱</text>
+            <text class="pillar-value">{{result.user.bazi.dayStr}}</text>
+          </view>
+          <view class="pillar">
+            <text class="pillar-label">时柱</text>
+            <text class="pillar-value">{{result.user.bazi.hourStr}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="wuxing-section" wx:if="{{result.user.wuxing}}">
+      <view class="section-title">
+        <text class="section-icon">🔥</text>
+        <text class="section-text">五行分布</text>
+      </view>
+      <view class="wuxing-chart">
+        <view class="wuxing-bar-row">
+          <text class="wuxing-label wuxing-el-metal">金</text>
+          <view class="wuxing-bar-bg"><view class="wuxing-bar" style="width: {{(result.user.wuxing['金'] || 0) * 16}}%; background: #DAA520;"></view></view>
+          <text class="wuxing-count">{{result.user.wuxing['金'] || 0}}</text>
+        </view>
+        <view class="wuxing-bar-row">
+          <text class="wuxing-label wuxing-el-wood">木</text>
+          <view class="wuxing-bar-bg"><view class="wuxing-bar" style="width: {{(result.user.wuxing['木'] || 0) * 16}}%; background: #52C41A;"></view></view>
+          <text class="wuxing-count">{{result.user.wuxing['木'] || 0}}</text>
+        </view>
+        <view class="wuxing-bar-row">
+          <text class="wuxing-label wuxing-el-water">水</text>
+          <view class="wuxing-bar-bg"><view class="wuxing-bar" style="width: {{(result.user.wuxing['水'] || 0) * 16}}%; background: #1890FF;"></view></view>
+          <text class="wuxing-count">{{result.user.wuxing['水'] || 0}}</text>
+        </view>
+        <view class="wuxing-bar-row">
+          <text class="wuxing-label wuxing-el-fire">火</text>
+          <view class="wuxing-bar-bg"><view class="wuxing-bar" style="width: {{(result.user.wuxing['火'] || 0) * 16}}%; background: #FF4D4F;"></view></view>
+          <text class="wuxing-count">{{result.user.wuxing['火'] || 0}}</text>
+        </view>
+        <view class="wuxing-bar-row">
+          <text class="wuxing-label wuxing-el-earth">土</text>
+          <view class="wuxing-bar-bg"><view class="wuxing-bar" style="width: {{(result.user.wuxing['土'] || 0) * 16}}%; background: #A0522D;"></view></view>
+          <text class="wuxing-count">{{result.user.wuxing['土'] || 0}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="portrait-content">
+      <view class="portrait-section">
+        <view class="section-title">
+          <text class="section-icon">👤</text>
+          <text class="section-text">基本信息</text>
+        </view>
+        <view class="info-grid">
+          <view class="info-item">
+            <text class="info-label">年龄</text>
+            <text class="info-value">{{result.portrait.age}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">外貌</text>
+            <text class="info-value">{{result.portrait.appearance}}</text>
+          </view>
+        </view>
+        <view class="theory-tip" wx:if="{{result.user.bazi}}">
+          <text class="theory-tip-text">📖 基于日主{{result.user.bazi.day.wuxing_gan}}行推算</text>
+        </view>
+      </view>
+
+      <view class="portrait-section">
+        <view class="section-title">
+          <text class="section-icon">💝</text>
+          <text class="section-text">内在特质</text>
+        </view>
+        <view class="trait-card">
+          <text class="trait-content">{{result.portrait.personality}}</text>
+        </view>
+        <view class="theory-tip" wx:if="{{result.user.wuxing}}">
+          <text class="theory-tip-text">📖 基于五行为人推算</text>
+        </view>
+      </view>
+
+      <view class="portrait-section">
+        <view class="section-title">
+          <text class="section-icon">💼</text>
+          <text class="section-text">事业运势</text>
+        </view>
+        <view class="trait-card">
+          <text class="trait-content">{{result.portrait.career}}</text>
+        </view>
+        <view class="theory-tip" wx:if="{{result.user.wuxing}}">
+          <text class="theory-tip-text">📖 基于五行行业对应推算</text>
+        </view>
+      </view>
+
+      <view class="portrait-section">
+        <view class="section-title">
+          <text class="section-icon">🎯</text>
+          <text class="section-text">相遇缘分</text>
+        </view>
+        <view class="encounter-info">
+          <view class="encounter-item">
+            <text class="encounter-label">相遇地点</text>
+            <text class="encounter-value">{{result.portrait.meetLocation}}</text>
+          </view>
+          <view class="encounter-item">
+            <text class="encounter-label">相遇时机</text>
+            <text class="encounter-value">{{result.portrait.meetTiming}}</text>
+          </view>
+        </view>
+        <view class="theory-tip" wx:if="{{result.user.bazi}}">
+          <text class="theory-tip-text">📖 基于夫妻宫分析推算</text>
+        </view>
+      </view>
+
+      <view class="portrait-section advice-section">
+        <view class="section-title">
+          <text class="section-icon">💡</text>
+          <text class="section-text">缘分建议</text>
+        </view>
+        <view class="advice-card">
+          <text class="advice-content">{{result.portrait.advice}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="poster-footer">
+      <text class="poster-text">命由天定 · 运由人为</text>
+      <text class="poster-app">桃花AI · 智能配对</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <canvas type="2d" id="posterCanvas" style="position: fixed; left: -9999px; width: 350px; height: 600px;"></canvas>
+    <button class="btn-secondary" bindtap="saveImage">保存图片</button>
+    <button class="btn-primary" bindtap="backHome">返回首页</button>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">以上测算内容仅供娱乐参考，不构成任何人生指导。科学恋爱，相信自己的选择！</text>
+  </view>
+</view>

@@ -1,0 +1,296 @@
+/* 正缘结果页 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%);
+  padding: 40rpx 32rpx;
+}
+
+/* 海报样式 */
+.portrait-poster {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf8 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(240, 147, 43, 0.2);
+  margin-bottom: 40rpx;
+}
+
+/* 海报头部 */
+.poster-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.poster-emoji {
+  display: block;
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.poster-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #f0932b;
+}
+
+/* 内容区域 */
+.portrait-content {
+  margin-bottom: 32rpx;
+}
+
+.portrait-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.section-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 信息网格 */
+.info-grid {
+  display: flex;
+  gap: 16rpx;
+}
+
+.info-item {
+  flex: 1;
+  background: #fffaf0;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.info-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  display: block;
+  font-size: 26rpx;
+  color: #333333;
+  line-height: 1.4;
+}
+
+/* 特质卡片 */
+.trait-card {
+  background: #fffaf0;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.trait-content {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* 相遇信息 */
+.encounter-info {
+  background: #fffaf0;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.encounter-item {
+  margin-bottom: 20rpx;
+}
+
+.encounter-item:last-child {
+  margin-bottom: 0;
+}
+
+.encounter-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.encounter-value {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 建议卡片 */
+.advice-section {
+  padding-top: 24rpx;
+  border-top: 2rpx dashed #f0e6d6;
+}
+
+.advice-card {
+  background: linear-gradient(135deg, #fffaf0 0%, #ffe8cc 100%);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  border: 2rpx solid #f0e6d6;
+}
+
+.advice-content {
+  font-size: 28rpx;
+  color: #664422;
+  line-height: 1.6;
+}
+
+/* 海报底部 */
+.poster-footer {
+  text-align: center;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #f0e6d6;
+}
+
+.poster-text {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.poster-app {
+  font-size: 24rpx;
+  color: #f0932b;
+}
+
+/* 操作按钮 */
+.actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.actions .btn-primary,
+.actions .btn-secondary {
+  flex: 1;
+  margin: 0;
+}
+
+/* 免责声明 */
+.disclaimer {
+  text-align: center;
+  padding: 40rpx 16rpx 20rpx;
+}
+
+.disclaimer-text {
+  font-size: 20rpx;
+  color: rgba(0, 0, 0, 0.25);
+  line-height: 1.5;
+}
+
+/* === 八字排盘样式 === */
+
+.bazi-section {
+  margin-bottom: 32rpx;
+}
+
+.bazi-display {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.bazi-pillars {
+  display: flex;
+  gap: 12rpx;
+}
+
+.pillar {
+  flex: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12rpx;
+  padding: 16rpx 8rpx;
+}
+
+.pillar-label {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.pillar-value {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #f0932b;
+}
+
+/* === 五行分布样式 === */
+
+.wuxing-section {
+  margin-bottom: 32rpx;
+}
+
+.wuxing-chart {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.wuxing-bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.wuxing-label {
+  width: 40rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wuxing-el-metal { color: #DAA520; }
+.wuxing-el-wood { color: #52C41A; }
+.wuxing-el-water { color: #1890FF; }
+.wuxing-el-fire { color: #FF4D4F; }
+.wuxing-el-earth { color: #A0522D; }
+
+.wuxing-bar-bg {
+  flex: 1;
+  height: 20rpx;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 10rpx;
+  margin: 0 12rpx;
+  overflow: hidden;
+}
+
+.wuxing-bar {
+  height: 100%;
+  border-radius: 10rpx;
+  min-width: 4rpx;
+}
+
+.wuxing-count {
+  width: 40rpx;
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+}
+
+/* === 理论依据提示 === */
+
+.theory-tip {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff1cc 100%);
+  border-left: 4rpx solid #FFD700;
+  border-radius: 6rpx;
+  padding: 8rpx 12rpx;
+  margin-top: 8rpx;
+}
+
+.theory-tip-text {
+  font-size: 20rpx;
+  color: #8b6914;
+}

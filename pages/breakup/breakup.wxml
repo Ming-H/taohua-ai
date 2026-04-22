@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 输入表单 -->
+  <view class="form-container" wx:if="{{!loading}}">
+    <view class="header">
+      <text class="title">💔 分手复合分析 💔</text>
+      <text class="subtitle">AI帮你分析感情走向</text>
+    </view>
+
+    <!-- 你的信息 -->
+    <view class="section-header">
+      <text class="section-header-icon">👤</text>
+      <text class="section-header-text">你的信息</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">你的昵称</view>
+      <input class="form-input" placeholder="请输入昵称" value="{{name}}" bindinput="inputName" />
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">你的性别</view>
+      <picker class="form-picker" mode="selector" range="{{['女', '男']}}" bindchange="pickGender">
+        <view class="picker-value">{{gender === 'female' ? '女' : '男'}}</view>
+      </picker>
+    </view>
+
+    <!-- 对方信息 -->
+    <view class="section-header">
+      <text class="section-header-icon">💝</text>
+      <text class="section-header-text">对方信息</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">对方昵称</view>
+      <input class="form-input" placeholder="请输入对方昵称" value="{{partner_name}}" bindinput="inputPartnerName" />
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">对方性别</view>
+      <picker class="form-picker" mode="selector" range="{{['女', '男']}}" bindchange="pickPartnerGender">
+        <view class="picker-value">{{partner_gender === 'female' ? '女' : '男'}}</view>
+      </picker>
+    </view>
+
+    <!-- 感情详情 -->
+    <view class="section-header">
+      <text class="section-header-icon">📋</text>
+      <text class="section-header-text">感情详情</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">恋爱时长</view>
+      <picker class="form-picker" mode="selector" range="{{durationOptions}}" bindchange="pickDuration">
+        <view class="picker-value">{{duration}}</view>
+      </picker>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">分手日期</view>
+      <picker class="form-picker" mode="date" value="{{breakup_date}}" bindchange="pickBreakupDate">
+        <view class="picker-value">{{breakup_date}}</view>
+      </picker>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">联系状态</view>
+      <picker class="form-picker" mode="selector" range="{{contactOptions}}" bindchange="pickContactStatus">
+        <view class="picker-value">{{contactStatus}}</view>
+      </picker>
+    </view>
+
+    <!-- 深度描述 -->
+    <view class="section-header">
+      <text class="section-header-icon">💭</text>
+      <text class="section-header-text">说说你的心里话</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">分手原因</view>
+      <textarea class="form-textarea" placeholder="简单描述一下分手的原因..." value="{{reason}}" bindinput="inputReason" maxlength="500" />
+      <view class="char-count">{{reason.length || 0}}/500</view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">现在的感受</view>
+      <textarea class="form-textarea" placeholder="说说你现在的心情和想法（选填）..." value="{{feelings}}" bindinput="inputFeelings" maxlength="500" />
+      <view class="char-count">{{feelings.length || 0}}/500</view>
+    </view>
+
+    <button class="btn-primary" bindtap="startAnalysis">开始分析</button>
+
+    <view class="tips">
+      <text class="tips-icon">💡</text>
+      <text class="tips-text">描述越详细，分析越准确</text>
+    </view>
+
+    <view class="disclaimer">
+      <text class="disclaimer-text">以上分析仅供娱乐参考，不构成任何情感指导。感情的事，最重要的是遵从自己的内心。</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="loading-icon">💔</view>
+      <text class="loading-text">AI正在分析你们的感情...</text>
+      <text class="loading-sub">请稍候，分析需要一点时间</text>
+    </view>
+  </view>
+</view>
